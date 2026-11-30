@@ -1,0 +1,71 @@
+{
+  "name": "ffprobe-contract",
+  "version": "0.1.0",
+  "description": "Validate already-produced FFprobe JSON against declarative media delivery contracts: codecs, dimensions, exact rational frame rates, durations, audio, subtitles, dispositions. Pure TypeScript, never spawns FFmpeg.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "lint": "eslint .",
+    "typescript": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winplaybox-npm/ffprobe-contract.git"
+  },
+  "bugs": {
+    "url": "https://github.com/winplaybox-npm/ffprobe-contract/issues"
+  },
+  "homepage": "https://github.com/winplaybox-npm/ffprobe-contract#readme",
+  "keywords": [
+    "ffprobe",
+    "ffmpeg",
+    "media",
+    "video",
+    "audio",
+    "contract",
+    "validation",
+    "delivery",
+    "ci",
+    "typescript"
+  ],
+  "author": "winplaybox",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "ffprobe-contract": "./dist/cli.js"
+  }
+}

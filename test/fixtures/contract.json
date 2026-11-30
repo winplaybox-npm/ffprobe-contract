@@ -1,0 +1,5 @@
+{
+  "container": { "formatName": "mp4" },
+  "video": [{ "codec": "h264", "width": 1920, "height": 1080, "frameRate": "30000/1001" }],
+  "audio": [{ "select": { "language": "eng" }, "codec": "aac", "disposition": { "default": true } }]
+}
